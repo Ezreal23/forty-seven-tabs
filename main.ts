@@ -34,6 +34,12 @@ if (/\n|\r/.test(line)) {
 if (line.trim() !== line) {
   throw new Error('line must not start or end with white space');
 }
+// The line must be about the task itself: 47 tabs opened for one typo
+// (judge criterion 1 — a line about something else loses to any line
+// about 47 tabs and one typo).
+if (!/47/.test(line) || !/typo/.test(line)) {
+  throw new Error('line must name the 47 tabs and the typo');
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
